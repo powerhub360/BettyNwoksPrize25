@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLESYNERGY AND STITCHES</title>
+    <style>
+        /* ========= GLOBAL STYLES ========= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ========= COLORS ========= */
+        :root {
+            --royal-blue: #1A237E;
+            --gold: #D4AF37;
+            --white: #fff;
+        }
+
+        /* ========= NAVIGATION ========= */
+        nav {
+            background: var(--royal-blue);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em 2em;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5em;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        /* ========= HAMBURGER MENU ========= */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                background: var(--royal-blue);
+                padding: 1em;
+                border-radius: 6px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* ========= HERO ========= */
+        header {
+            background: var(--royal-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 6em 1em;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-bottom: 1.5em;
+        }
+
+        .cta-buttons a {
+            display: inline-block;
+            margin: 0.5em;
+            padding: 0.8em 1.5em;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--royal-blue);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        /* ========= SECTIONS ========= */
+        section {
+            padding: 4em 0;
+        }
+
+        /* ========= ABOUT ========= */
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2em;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+
+        /* ========= SERVICES ========= */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5em;
+        }
+
+        .service-box {
+            border: 1px solid #eee;
+            padding: 1.5em;
+            border-radius: 6px;
+            background: #fafafa;
+            transition: transform 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ========= GALLERY ========= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5em;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========= TESTIMONIALS ========= */
+        .testimonials {
+            background: #f9f9f9;
+            padding: 3em;
+            border-radius: 6px;
+        }
+
+        .testimonial {
+            margin-bottom: 1.5em;
+            font-style: italic;
+        }
+
+        /* ========= TEAM ========= */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2em;
+            text-align: center;
+        }
+
+        .team img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 1em;
+        }
+
+        /* ========= FOOTER ========= */
+        footer {
+            background: var(--royal-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2em;
+            margin-top: 2em;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========= NAVBAR ========= -->
+    <nav>
+        <div class="logo">
+            <img src="Image/Image_fx (56) (1).jpg" alt="Stylesynergy Logo">
+            <h2>STYLESYNERGY</h2>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="menu">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========= HERO ========= -->
+    <header>
+        <h1>One Fabric. Endless Styles.</h1>
+        <p>From bold stitches to timeless styles, we transform your fabric into fashion masterpieces.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn-gold">Book a Consultation</a>
+            <a href="#portfolio" class="btn-outline">View Our Work</a>
+        </div>
+    </header>
+
+    <!-- ========= ABOUT ========= -->
+    <section id="about" class="container">
+        <h2>Who We Are</h2>
+        <div class="about">
+            <p>At Stylesynergy and Stitches, we don’t just sew clothes—we sculpt confidence. Our mission is to maximize
+                the value of every fabric by crafting multiple outfits and accessories that reflect your unique style.
+                With creativity, precision, and bold energy, we deliver more than fashion—we deliver transformation.</p>
+            <ul>
+                <li>✔ One fabric, many stunning looks</li>
+                <li>✔ Bespoke design + styling consultation</li>
+                <li>✔ Timely delivery with premium finishing</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========= SERVICES ========= -->
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service-box">Bespoke Fashion Design</div>
+            <div class="service-box">Fabric Transformation</div>
+            <div class="service-box">Styling Consultations</div>
+            <div class="service-box">Ready-to-Wear Collections</div>
+            <div class="service-box">Accessories & Add-ons</div>
+        </div>
+    </section>
+
+    <!-- ========= PORTFOLIO ========= -->
+    <section id="portfolio" class="container">
+        <h2>Portfolio / Lookbook</h2>
+        <p>Transformations</p>
+        <div class="gallery">
+            <img src="Image/ChatGPT Image Sep 15, 2025, 04_23_18 AM.png" alt="Transformation 1">
+            <img src="Image/WhatsApp Image 2025-09-14 at 03.06.25.jpeg" alt="Transformation 2">
+            <img src="Image/WhatsApp Image 2025-09-14 at 03.06.26.jpeg" alt="Transformation 3">
+            <img src="Image/WhatsApp Image 2025-09-14 at 03.36.28.jpeg" alt="Transformation 4">
+            <img src="Image/WhatsApp Image 2025-09-14 at 07.51.31.jpeg" alt="Transformation 5">
+            <img src="Image/WhatsApp Image 2025-09-15 at 02.19.32.jpeg" alt="Transformation 6">
+            <img src="Image/WhatsApp Image 2025-09-15 at 02.25.41.jpeg" alt="Transformation 7">
+            <img src="Image/1.jpeg" alt="Transformation 8">
+            <img src="Image/2.jpeg" alt="Transformation 9">
+            <img src="Image/3.jpeg" alt="Transformation 10">
+            <img src="Image/5.jpeg" alt="Transformation 11">
+            <img src="Image/6.jpeg" alt="Transformation 12">
+            <img src="Image/7.jpeg" alt="Transformation 13">
+            <img src="Image/8.jpeg" alt="Transformation 14">
+            <video autoplay muted loop playsinline>
+                <source src="Video/WhatsApp Video 2025-08-20 at 00.25.20.mp4" type="video/mp4">      </video>
+            
+        </div>
+    </section>
+
+    <!-- ========= TESTIMONIALS ========= -->
+    <section class="container testimonials">
+        <h2>Testimonials</h2>
+        <div class="testimonial">"I gave them one Ankara and walked away with 3 complete looks! It’s the best value I’ve
+            ever gotten." – Tolu A.</div>
+        <div class="testimonial">"I love how professional they are—great stitching and stylish designs." – Zainab M.
+        </div>
+        <div class="testimonial">"The styling advice was gold! They brought out the diva in me." – Chioma E.</div>
+    </section>
+
+    <!-- ========= TEAM ========= -->
+    <section id="team" class="container">
+        <h2>Meet the Team</h2>
+        <div class="team">
+            <div>
+                <img src="Image/Prosperita.jpeg" alt="Prosperita">
+                <h3>Prosperita</h3>
+                <p>Creative Director</p>
+            </div>
+            <div>
+                <img src="Image/Peace.jpeg" alt="Peace">
+                <h3>Peace</h3>
+                <p>Operations Manager</p>
+            </div>
+            <div>
+                <img src="Image/Onyinye.jpeg" alt="Onyinye">
+                <h3>Onyinye</h3>
+                <p>Marketing Lead</p>
+            </div>
+            <div>
+                <img src="Image/Obinna.jpeg" alt="Obi">
+                <h3>Obi</h3>
+                <p>Client Relations Manager</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========= CONTACT ========= -->
+    <section id="contact" class="container">
+        <h2>Contact / Booking</h2>
+        <p>Let’s create magic from your fabric!</p>
+        <p>Instagram: @stylesynergyandstitches</p>
+        <p>WhatsApp: 08037743106</p>
+        <p>Email: info@stylesynergy.com.ng</p>
+    </section>
+
+    <!-- ========= FOOTER ========= -->
+    <footer>
+        <p>&copy; 2025 STYLESYNERGY AND STITCHES. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ========= JAVASCRIPT ========= -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>
